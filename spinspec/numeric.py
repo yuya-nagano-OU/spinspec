@@ -379,6 +379,10 @@ def _check_coupled_lengths(spectrum, sky, lmax):
         raise ValueError(f"the sky spectra in coupled terms must have equal lengths (got {limits})")
 
 
+# max(x, 0). Not sp.Max, which SymPy 1.12 cannot evaluate for arrays
+_at_least_0 = sp.Function("_at_least_0", nonnegative=True)
+
+
 def _evaluate(spectrum, lmax, coeffs, sky, scan, method):
     """Evaluate the formula from cl(a, b), the spectra of products of scan fields, and mean(a), their full-sky means."""
     if method not in ("fast", "3j"):
@@ -393,7 +397,7 @@ def _evaluate(spectrum, lmax, coeffs, sky, scan, method):
         # The factors √((ℓ-j)(ℓ+j+1)) from ð are not used for ℓ < j (there is no such component); take 0 if negative inside
         expr = sp.sympify(expr).replace(
             lambda e: e.is_Pow and e.exp.is_Rational and e.exp.q == 2 and e.has(LL),
-            lambda e: sp.Max(e.base, 0) ** e.exp,
+            lambda e: _at_least_0(e.base) ** e.exp,
         )
         used = sorted(expr.free_symbols, key=str)
         values = []
@@ -409,7 +413,7 @@ def _evaluate(spectrum, lmax, coeffs, sky, scan, method):
                     raise ValueError(f"the coefficient {full!r} must be a one-dimensional array up to ell = {len(ells) - 1}")
                 value = value[ells]
             values.append(value)
-        return sp.lambdify(used, expr, "numpy")(*values)
+        return sp.lambdify(used, expr, [{"_at_least_0": lambda x: np.maximum(x, 0)}, "numpy"])(*values)
 
     def sky_cl(pair):
         c = sky[pair]
