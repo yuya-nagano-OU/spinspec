@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        versions: [""]
+        include:
+          # the oldest versions allowed in pyproject.toml
+          - python: "3.10"
+            versions: "sympy==1.12 numpy==1.24.*"
+    name: Python ${{ matrix.python }} ${{ matrix.versions }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ".[test]" ${{ matrix.versions }}
+      - run: pip list
+      - run: python -m pytest -ra

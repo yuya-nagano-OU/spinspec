@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use spinspec in your work, please cite it as below.
+type: software
+title: spinspec
+abstract: >-
+  A symbolic tool that derives the formula of the theoretical CMB power
+  spectrum, including 3j symbols, from a formula of the detector signal.
+authors:
+  - family-names: Nagano
+    given-names: Yuya
+version: 0.1.0
+license: MIT
+keywords:
+  - cosmic microwave background
+  - polarization
+  - power spectrum
+  - systematics
+  - symbolic computation

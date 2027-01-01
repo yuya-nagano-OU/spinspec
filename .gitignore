@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.venv/
+
+# LaTeX
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# local files, not part of the package
+CLAUDE_REVIEW_PROMPT.md
+SPINSPEC_HANDOFF.md
+spinspec_guide.pptx
+examples/tolerance*

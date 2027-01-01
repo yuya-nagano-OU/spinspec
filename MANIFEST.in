@@ -1,0 +1,5 @@
+include README.ja.md EXTENDING.md CITATION.cff
+graft tests
+recursive-include examples *.py *.ipynb
+exclude examples/tolerance*
+global-exclude *.py[cod] .DS_Store
