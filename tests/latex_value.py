@@ -40,7 +40,7 @@ class Reader:
 
     # ---- tokens
     def peek(self):
-        while m := re.compile(r"\s+|\\,").match(self.s, self.i):
+        while m := re.compile(r"\s+|\\,|\\cdot\b").match(self.s, self.i):  # SymPy 1.12 writes 2 \cdot (2b+1)
             self.i = m.end()
         m = re.compile(r"\\left\\langle|\\left.|\\right.|\\[a-zA-Z]+|\d+|.").match(self.s, self.i)
         return m[0] if m else ""
