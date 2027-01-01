@@ -7,7 +7,14 @@
 
 ## 最初の計算　偏光角が1度ずれると BB はいくらになるか
 
-Python 3.10 以上で、このディレクトリから `pip install .` を実行すれば試せる（地図から値を出すなら `pip install ".[maps]"`）。
+Python 3.10 以上で、次を実行すれば試せる（地図から値を出すなら、最後を `pip install ".[maps]"` にする）。
+
+```bash
+git clone https://github.com/yuya-nagano-OU/spinspec.git
+cd spinspec
+pip install .
+```
+
 入力の BB が 0 で、EE が ℓ = 2, 3, 4 で 1 の空を使う。
 
 ```python

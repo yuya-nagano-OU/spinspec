@@ -17,9 +17,11 @@ The conventions are those of [SBM](https://github.com/yusuke-takase/SBM) 0.5 and
 
 ## Installation
 
-spinspec needs Python 3.10 or later. In a copy of this repository, run
+spinspec needs Python 3.10 or later.
 
 ```bash
+git clone https://github.com/yuya-nagano-OU/spinspec.git
+cd spinspec
 pip install .                 # formulas, and evaluation from harmonic coefficients
 pip install ".[maps]"         # also evaluation from HEALPix maps (installs healpy)
 ```
